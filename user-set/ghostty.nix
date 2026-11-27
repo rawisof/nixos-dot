@@ -1,13 +1,14 @@
-{pkgs, lib, ... }:
 {
-
+  pkgs,
+  lib,
+  ...
+}: {
   programs.ghostty = {
     enable = true;
     settings = {
-      theme = "TokyoNight";
-      font-family = "Iosevka";
-      font-size = "16";
+      theme = "Catppuccin Mocha";
+      font-family = "Fantasque Sans Mono";
+      font-size = "18";
     };
   };
-  
 }

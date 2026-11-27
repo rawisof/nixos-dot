@@ -1,0 +1,179 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+palette = "tokyo-night"
+
+format = '$all$directory$character'
+add_newline = false
+
+[palettes.tokyo-night]
+rosewater = "#f7768e" # Используется оригинальный красный/розовый акцент
+flamingo = "#ff9e64"  # Оранжевый акцент
+pink = "#bb9af7"      # Маджента / Светло-фиолетовый
+mauve = "#9d7cd8"     # Более глубокий фиолетовый
+red = "#f7768e"       # Яркий красный
+maroon = "#db4b4b"    # Темно-красный / Штормовой
+peach = "#e0af68"     # Желто-оранжевый
+yellow = "#0db9d7"    # В Tokyo Night желтый специфичен, часто заменяют на Cyan
+green = "#9ece6a"     # Зеленый неоновый
+teal = "#73daca"      # Бирюзовый / Teal
+sky = "#b4f9f8"       # Светло-голубой / Сине-зеленый
+sapphire = "#2ac3de"  # Насыщенный циан
+blue = "#7aa2f7"      # Основной синий акцент
+lavender = "#7dcfff"  # Светло-синий / Лавандовый
+text = "#c0caf5"      # Основной текст (Foreground)
+subtext1 = "#a9b1d6"  # Светлый комментарий / Текст 2
+subtext0 = "#9aa5ce"  # Темный комментарий / Текст 3
+overlay2 = "#565f89"  # Серый с синим оттенком
+overlay1 = "#444b6a"  # Промежуточный серый
+overlay0 = "#3b4261"  # Светлая граница / Выделение
+surface2 = "#2e3c64"  # Синий элемент интерфейса
+surface1 = "#24283b"  # Темный элемент интерфейса
+surface0 = "#1f2335"  # Промежуточный фон (более светлый)
+base = "#1a1b26"      # Основной фон (Background)
+mantle = "#16161e"    # Темный фон (Sidebar/Дерево файлов)
+crust = "#101014"     # Самый темный фон (Статусбар/Терминал)
+
+[directory]
+truncation_length = 4
+style = "bold lavender"
+
+[character]
+success_symbol = "[[ ](green) ❯](peach)"
+error_symbol = "[[ ](red) ❯](peach)"
+vimcmd_symbol = "[ ❮](subtext1)" # For use with zsh-vi-mode
+
+[hostname]
+ssh_only = false
+style = 'bold green'
+format = '[$hostname$ssh_symbol]($style) '
+ssh_symbol = ' 󰣀 '
+
+[username]
+show_always = true
+format = '[$user]($style)[@]($style)'
+style_user = 'bold green'
+
+[git_branch]
+style = "bold mauve"
+
+[git_status]
+style = 'bold mauve'
+
+[bun]
+disabled = true
+
+[buf]
+disabled = true
+
+[cmake]
+
+[cobol]
+disabled = true
+
+[crystal]
+disabled = true
+
+[daml]
+disabled = true
+
+[dart]
+
+[deno]
+disabled = true
+
+[dotnet]
+
+[elixir]
+disabled = true
+
+[elm]
+disabled = true
+
+[erlang]
+disabled = true
+
+[fennel]
+disabled = true
+
+[gleam]
+disabled = true
+
+[golang]
+
+[gradle]
+disabled = true
+
+[haxe]
+disabled = true
+
+[helm]
+disabled = true
+
+[java]
+
+[julia]
+disabled = true
+
+[kotlin]
+
+[lua]
+
+[meson]
+
+[nim]
+
+[nodejs]
+
+[ocaml]
+disabled = true
+
+[opa]
+disabled = true
+
+[perl]
+
+[pulumi]
+disabled = true
+
+[purescript]
+disabled = true
+
+[python]
+
+[quarto]
+disabled = true
+
+[raku]
+disabled = true
+
+[red]
+disabled = true
+
+[rlang]
+disabled = true
+
+[ruby]
+disabled = true
+
+[rust]
+
+[solidity]
+disabled = true
+
+[typst]
+
+[swift]
+disabled = true
+
+[vagrant]
+disabled = true
+
+[vlang]
+disabled = true
+
+[zig]
+
+[php]
+
+
+

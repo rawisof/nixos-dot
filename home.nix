@@ -14,6 +14,7 @@
     ./user-set/helix.nix
     ./user-set/niri.nix
     ./user-set/git.nix
+    ./user-set/firefox.nix
   ];
 
   home.username = "joke";

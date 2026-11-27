@@ -5,6 +5,7 @@
   config,
   lib,
   pkgs,
+  inputs,
   ...
 }: {
   imports = [
@@ -13,6 +14,9 @@
     ./happ-nixos/happ-module.nix
     ./common/nvidia.nix
     ./common/sddm.nix
+    ./common/zram.nix
+    ./common/wg0.nix
+    ./common/qemu.nix
   ];
 
   # Use the systemd-boot EFI boot loader.
@@ -39,6 +43,10 @@
   # Enable the X11 windowing system.
   # services.xserver.enable = true;
 
+  systemd.user.tmpfiles.rules = [
+    "L+ /home/alice/.config/starship.toml - - - - ${./config/starship/starship.toml}"
+  ];
+
   # Configure keymap in X11
   # services.xserver.xkb.layout = "us";
   # services.xserver.xkb.options = "eurosign:e,caps:escape";
@@ -64,7 +72,7 @@
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
   nixpkgs.config.allowUnfree = true;
-
+  
   # Enable touchpad support (enabled default in most desktopManager).
   services.libinput.enable = true;
 
@@ -82,13 +90,20 @@
     }
   ];
 
-  virtualisation.docker.enable = true;
-  virtualisation.docker.storageDriver = "btrfs";
+  virtualisation.podman = {
+    enable = true;
+    dockerCompat = true;
+    defaultNetwork.settings.dns_enabled = true;
+  };
 
   users.users.joke = {
     isNormalUser = true;
-    extraGroups = ["wheel" "audio" "users" "video" "vboxusers" "docker"];
+    extraGroups = ["wheel" "audio" "users" "video" "vboxusers" "libvirtd" "kvm" "podman"];
     shell = pkgs.zsh;
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMFJxZ2K21plISZimBYiJTqd74fv1WpVIdEnYZOtjk+S joke@nixos-btw"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAP9iobwD6AU3blJOmHboKnfPOD2ZlNQ+RyvueRiTa8l thinkpad x220"
+    ];
     packages = with pkgs; [
       tree
     ];
@@ -117,6 +132,7 @@
     git
     ghostty
     yazi
+    swaybg
     htop
     clang
     llvm
@@ -139,6 +155,7 @@
     dina-font
     proggyfonts
     iosevka
+    fantasque-sans-mono
     nerd-fonts.symbols-only
     nerd-fonts.jetbrains-mono
   ];
@@ -165,9 +182,9 @@
   # Enable the OpenSSH daemon.
   services.openssh = {
     enable = true;
-    ports = [22];
+    ports = [3456];
     settings = {
-      PasswordAuthentication = true;
+      PasswordAuthentication = false;
       PermitRootLogin = "no";
     };
   };

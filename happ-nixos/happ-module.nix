@@ -1,16 +1,18 @@
-{ config, pkgs, lib, ... }:
-
-let
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}: let
   inherit (lib) mkIf mkEnableOption mkOption types stringAfter;
   cfg = config.services.happ;
-in
-{
+in {
   options.services.happ = {
     enable = mkEnableOption "Happ proxy desktop client and background TUN daemon";
 
     package = mkOption {
       type = types.package;
-      default = pkgs.callPackage ./happ.nix { inherit (cfg) forceXwayland forceSoftwareRendering; };
+      default = pkgs.callPackage ./happ.nix {inherit (cfg) forceXwayland forceSoftwareRendering;};
       defaultText = "pkgs.callPackage ./happ.nix { }";
       description = "The Happ package to use.";
     };
@@ -74,8 +76,8 @@ in
 
     # Firewall + TUN module for Happ's TUN mode.
     networking.firewall.checkReversePath = "loose";
-    networking.firewall.trustedInterfaces = [ cfg.tunInterface ];
-    boot.kernelModules = [ "tun" ];
+    networking.firewall.trustedInterfaces = [cfg.tunInterface];
+    boot.kernelModules = ["tun"];
 
     # Happ hard-codes /opt/happ for its binaries, so we materialise the immutable
     # Nix store tree there. The copy runs only when the package changes, keeping
@@ -84,7 +86,7 @@ in
     # materialised tree only needs to be readable/executable, never writable --
     # making it world-writable would let any unprivileged local user replace the
     # happd binary that systemd runs as root below.
-    system.activationScripts.happ-opt = stringAfter [ "stdio" ] ''
+    system.activationScripts.happ-opt = stringAfter ["stdio"] ''
       stamp=/opt/happ/.nix-store-path
       if [ "$(cat "$stamp" 2>/dev/null)" != "${cfg.package}" ]; then
         rm -rf /opt/happ
@@ -99,14 +101,14 @@ in
     # Privileged daemon that runs the TUN cores (sing-box / tun2proxy) as root.
     systemd.services.happd = {
       description = "Happ Process Control Daemon";
-      after = [ "network.target" ];
-      wantedBy = [ "multi-user.target" ];
+      after = ["network.target"];
+      wantedBy = ["multi-user.target"];
       # ExecStart is a fixed /opt/happ path rather than a Nix store path, so
       # switch-to-configuration can't see a package bump from the unit alone;
       # without this, happd would keep running the old binary after an upgrade.
-      restartTriggers = [ cfg.package ];
+      restartTriggers = [cfg.package];
 
-      path = with pkgs; [ iproute2 iptables procps net-tools ];
+      path = with pkgs; [iproute2 iptables procps net-tools];
 
       serviceConfig = {
         Type = "simple";

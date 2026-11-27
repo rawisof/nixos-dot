@@ -6,8 +6,8 @@
   stylix = {
     enable = true;
 
-    image = ../nix-chan.png;
-    base16Scheme = "${pkgs.base16-schemes}/share/themes/tokyo-night-dark.yaml";
+    image = ../wall1.png;
+    base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
 
     polarity = "dark";
 

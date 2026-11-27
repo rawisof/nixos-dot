@@ -1,58 +1,60 @@
+{ config, pkgs, ... }:
+
 {
-  pkgs,
-  lib,
-  ...
-}: {
   programs.tmux = {
     enable = true;
-    shell = "${pkgs.zsh}/bin/zsh";
-    terminal = "tmux-256color";
-    historyLimit = 10000;
-    keyMode = "vi";
     mouse = true;
-
-    shortcut = "a";
-
-    escapeTime = 0;
     baseIndex = 1;
-    plugins = with pkgs.tmuxPlugins; [
-      sensible
-      yank
-    ];
+    escapeTime = 0;
+    terminal = "tmux-256color";
+    keyMode = "vi";
 
     extraConfig = ''
-      set-option -s -a terminal-features ",xterm-256color:RGB"
+      # Цвета Catppuccin Mocha
+      crust="#11111b"
+      base="#1e1e2e"
+      surface0="#313244"
+      surface1="#45475a"
+      text="#cdd6f4"
+      subtext0="#a6adc8"
+      mauve="#cba6f7"
+      blue="#89b4fa"
+      sapphire="#74c7ec"
+      green="#a6e3a1"
+      peach="#fab387"
 
+      # Поддержка TrueColor для Ghostty / Niri
+      set -ag terminal-overrides ",xterm-256color:RGB,xterm-ghostty:RGB"
 
-      unbind '"'
-      unbind %
-      bind | split-window -h -c "#{pane_current_path}"
-      bind - split-window -v -c "#{pane_current_path}"
+      # Расположение панели сверху и нумерация панелей с 1
+      set -g status-position top
+      set -g pane-base-index 1
+      set -g renumber-windows on
 
-      bind h select-pane -L
-      bind j select-pane -D
-      bind k select-pane -U
-      bind l select-pane -R
-
-      bind -r C-Up resize-pane -U 5
-      bind -r C-Down resize-pane -D 5
-      bind -r C-Left resize-pane -L 5
-      bind -r C-Right resize-pane -R 5
-
-      bind-key -T copy-mode-vi v send-keys -X begin-selection
-      bind-key -T copy-mode-vi y send-keys -X copy-selection-and-cancel
-
+      # Общий фон строки состояния
+      set -g status-style "bg=$crust,fg=$text"
       set -g status-justify left
-      set -g status-bg "#1e1e2e" # Темный пастельный фон
-      set -g status-fg "#cdd6f4" # Светлый текст
 
-      set -g status-left "#[fg=#1e1e2e,bg=#b4befe,bold]    #S #[bg=default,fg=default] "
-      set -g status-left-length 20
+      # Левый блок: имя сессии (меняет цвет при нажатии Prefix)
+      set -g status-left-length 40
+      set -g status-left "#{?client_prefix,#[bg=$peach#,fg=$crust#,bold],#[bg=$mauve#,fg=$crust#,bold]} #S #[bg=$crust] "
 
-      set -g status-right "#[fg=#6c7086] %Y-%m-%d │ #[fg=#cdd6f4,bold]%H:%M "
+      # Вкладки (окна): раздельные блоки с небольшим зазором
+      set -g window-status-separator " "
+      set -g window-status-format "#[bg=$surface0,fg=$subtext0] #I:#W "
+      set -g window-status-current-format "#[bg=$blue,fg=$crust,bold] #I:#W "
 
-      setw -g window-status-format "#[fg=#6c7086] #I:#W "
-      setw -g window-status-current-format "#[fg=#a6e3a1,bold,bg=#313244] #I:#W* "
+      # Правый блок: директория + время (разделены цветными плашками)
+      set -g status-right-length 80
+      set -g status-right "#[bg=$green,fg=$crust,bold] #{b:pane_current_path} #[bg=$crust] #[bg=$sapphire,fg=$crust,bold] %H:%M "
+
+      # Рамки разделения панелей (panes) в цветах Mocha
+      set -g pane-border-style "fg=$surface1"
+      set -g pane-active-border-style "fg=$mauve"
+
+      # Командная строка и сообщения
+      set -g message-style "bg=$mauve,fg=$crust,bold"
     '';
   };
 }
+

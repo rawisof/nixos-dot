@@ -1,129 +1,186 @@
-{pkgs, ...}: {
+{config, pkgs, ...}: {
   home.packages = [pkgs.wlogout];
 
   programs.waybar = {
     enable = true;
 
-    settings = [
-      {
+    settings = {
+      mainBar = {
         layer = "top";
         position = "top";
-        height = 32;
-        spacing = 4;
+        height = 22;
+        spacing = 0;
 
-        modules-left = ["custom/nixos" "niri/workspaces"];
-        modules-center = ["clock"];
-        modules-right = ["wireplumber" "network" "battery" "tray" "custom/wlogout"];
-
-        "custom/nixos" = {
-          format = " ";
-          tooltip = false;
-        };
+        modules-left = [ "niri/workspaces" "niri/window" ];
+        modules-center = [ ];
+        modules-right = [ "niri/language" "network" "pulseaudio" "battery" "clock" "tray" ];
 
         "niri/workspaces" = {
           format = "{index}";
+          all-outputs = false;
+          current-only = false;
         };
 
-        "clock" = {
-          format = "{:%H:%M}";
-          tooltip-format = "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>";
+        "niri/window" = {
+          format = " {title}";
+          max-length = 55;
+          separate-outputs = true;
         };
 
-        "wireplumber" = {
-          format = "{icon} {volume}%";
-          format-muted = "   Muted";
-          on-click = "${pkgs.wireplumber}/bin/wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
-          scroll-step = 5;
-
-          format-icons = [" "];
+        "niri/language" = {
+          format = " kbd: {short} ";
         };
 
-        "network" = {
-          format-wifi = " ";
-          format-ethernet = "󰈀 ";
-          format-disconnected = "󰈂 ";
-          tooltip-format = "{ifname} via {gwaddr}";
-          tooltip-format-wifi = "{essid} ({signaldBm}dBm)";
-          tooltip-format-disconnected = "Disconnected";
-        };
-
-        "battery" = {
-          states = {
-            warning = 30;
-            critical = 15;
-          };
-          format = "{icon} {capacity}%";
-          format-charging = "   {capacity}%";
-          format-icons = [" " " " " " " "];
-        };
-
-        "tray" = {
-          icon-size = 14;
-          spacing = 10;
-        };
-
-        "custom/wlogout" = {
-          format = " ";
-          on-click = "${pkgs.wlogout}/bin/wlogout";
+        network = {
+          format-wifi = " net: {essid} ";
+          format-ethernet = " net: eth ";
+          format-disconnected = " net: down ";
           tooltip = false;
         };
-      }
-    ];
+
+        pulseaudio = {
+          format = " vol: {volume}% ";
+          format-muted = " vol: mute ";
+          tooltip = false;
+        };
+
+        battery = {
+          format = " bat: {capacity}% ";
+          format-charging = " bat: +{capacity}% ";
+          tooltip = false;
+        };
+
+        clock = {
+          format = " {:%Y-%m-%d %H:%M} ";
+          tooltip-format = "<tt>{calendar}</tt>";
+        };
+
+        tray = {
+          icon-size = 14;
+          spacing = 6;
+        };
+      };
+    };
 
     style = ''
+      /* Палитра Catppuccin Mocha */
+      @define-color crust     #11111b;
+      @define-color base      #1e1e2e;
+      @define-color surface0  #313244;
+      @define-color surface1  #45475a;
+      @define-color text      #cdd6f4;
+      @define-color subtext0  #a6adc8;
+      @define-color red       #f38ba8;
+      @define-color peach     #fab387;
+      @define-color yellow    #f9e2af;
+      @define-color green     #a6e3a1;
+      @define-color sapphire  #74c7ec;
+      @define-color blue      #89b4fa;
+      @define-color mauve     #cba6f7;
+
       * {
-        font-family: "JetBrainsMono Nerd Font", "Roboto", sans-serif;
-        font-size: 13px;
         border: none;
         border-radius: 0;
+        font-family: "JetBrains Mono", "Terminus", monospace;
+        font-size: 13px;
+        font-weight: bold;
         min-height: 0;
-        box-shadow: none;
-        text-shadow: none;
       }
 
       window#waybar {
-        background: transparent;
-        border-bottom: 2px solid @border_color;
+        background-color: @crust;
+        color: @text;
       }
 
-      #custom-nixos,
-      #workspaces,
-      #clock,
-      #wireplumber,
-      #network,
-      #battery,
-      #tray,
-      #custom-wlogout {
-        padding: 0 10px;
-        background: transparent;
-      }
-
+      /* Воркспейсы Niri */
       #workspaces button {
         padding: 0 8px;
-        background: transparent;
-        border-bottom: 3px solid transparent;
-        transition: all 0.15s ease-in-out;
+        background-color: @surface0;
+        color: @subtext0;
       }
 
+      #workspaces button.active,
       #workspaces button.focused {
-        font-weight: bold;
+        background-color: @mauve;
+        color: @crust;
       }
 
-      #workspaces button.focused.workspace-1 {
-        border-bottom: 3px solid #ff5555; /* Красный */
+      #workspaces button.urgent {
+        background-color: @red;
+        color: @crust;
       }
-      #workspaces button.focused.workspace-2 {
-        border-bottom: 3px solid #ffb86c; /* Оранжевый */
+
+      #workspaces button:hover {
+        background-color: @surface1;
+        color: @text;
+        box-shadow: inherit;
+        text-shadow: inherit;
       }
-      #workspaces button.focused.workspace-3 {
-        border-bottom: 3px solid #f1fa8c; /* Желтый */
+
+      /* Заголовок активного окна */
+      #window {
+        padding: 0 10px;
+        background-color: @crust;
+        color: @text;
+        font-weight: normal;
       }
-      #workspaces button.focused.workspace-4 {
-        border-bottom: 3px solid #50fa7b; /* Зеленый */
+
+      /* Цветные блоки модулей в стиле dwm/dmenu */
+      #language {
+        padding: 0 6px;
+        background-color: @peach;
+        color: @crust;
       }
-      #workspaces button.focused.workspace-5 {
-        border-bottom: 3px solid #8be9fd; /* Голубой */
+
+      #network {
+        padding: 0 6px;
+        background-color: @blue;
+        color: @crust;
+      }
+
+      #network.disconnected {
+        background-color: @red;
+        color: @crust;
+      }
+
+      #pulseaudio {
+        padding: 0 6px;
+        background-color: @yellow;
+        color: @crust;
+      }
+
+      #pulseaudio.muted {
+        background-color: @surface1;
+        color: @subtext0;
+      }
+
+      #battery {
+        padding: 0 6px;
+        background-color: @green;
+        color: @crust;
+      }
+
+      #battery.warning:not(.charging) {
+        background-color: @peach;
+        color: @crust;
+      }
+
+      #battery.critical:not(.charging) {
+        background-color: @red;
+        color: @crust;
+      }
+
+      #clock {
+        padding: 0 8px;
+        background-color: @sapphire;
+        color: @crust;
+      }
+
+      #tray {
+        padding: 0 8px;
+        background-color: @base;
       }
     '';
   };
+
 }
