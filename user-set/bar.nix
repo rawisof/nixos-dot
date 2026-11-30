@@ -1,4 +1,8 @@
-{config, pkgs, ...}: {
+{
+  config,
+  pkgs,
+  ...
+}: {
   home.packages = [pkgs.wlogout];
 
   programs.waybar = {
@@ -11,9 +15,9 @@
         height = 22;
         spacing = 0;
 
-        modules-left = [ "niri/workspaces" "niri/window" ];
-        modules-center = [ ];
-        modules-right = [ "niri/language" "network" "pulseaudio" "battery" "clock" "tray" ];
+        modules-left = ["niri/workspaces" "niri/window"];
+        modules-center = [];
+        modules-right = ["niri/language" "network" "pulseaudio" "battery" "clock" "tray"];
 
         "niri/workspaces" = {
           format = "{index}";
@@ -182,5 +186,4 @@
       }
     '';
   };
-
 }

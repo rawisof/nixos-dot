@@ -37,7 +37,6 @@
     pkgs.grim
     pkgs.slurp
     pkgs.wlogout
-    pkgs.firefox
     pkgs.onlyoffice-desktopeditors
     pkgs.ayugram-desktop
     pkgs.jq
@@ -45,6 +44,10 @@
     pkgs.awww
     pkgs.fastfetch
     pkgs.prismlauncher
+    pkgs.vscodium
+    pkgs.cava
+    pkgs.quickshell
+    pkgs.dex
   ];
 
   programs.zoxide = {
@@ -91,8 +94,8 @@
   # };
 
   home.sessionVariables = {
-    EDITOR = "hx";
-    VISUAL = "hx";
+    EDITOR = "vim";
+    VISUAL = "vim";
     TERMINAL = "ghostty";
   };
 }

@@ -79,8 +79,7 @@ layer-rule {
 
 
 spawn-sh-at-startup "awww-daemon && sleep 0.2 && awww img /home/joke/nixos-dot/nix-chan.png"
-spawn-at-startup "swaybg" "-i" "/home/joke/nixos-dot/nix-chan.png" "-m" "fill"
-spawn-at-startup "waybar"
+spawn-at-startup "quickshell" "--config" "/home/joke/quickshell/"
 
 hotkey-overlay {
     skip-at-startup
@@ -193,7 +192,8 @@ binds {
 
     // Основные программы
     Mod+Return hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
-    Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
+    Mod+D { spawn-sh "quickshell --config ~/quickshell/Bar/ &"; }
+    Mod+P { spawn-sh "happ"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
     Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
 

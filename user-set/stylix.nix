@@ -15,12 +15,22 @@
 
     fonts = {
       monospace = {
-        package = pkgs.nerd-fonts.jetbrains-mono;
-        name = "JetBrainsMono Nerd Font";
+        package = pkgs.dejavu_fonts;
+        name = "DejaVu Sans Mono";
       };
       sansSerif = {
+        package = pkgs.nerd-fonts.iosevka;
+        name = "Iosevka Nerd Font";
+      };
+      serif = {
         package = pkgs.dejavu_fonts;
-        name = "DejaVu Sans";
+        name = "DejaVu Serif";
+      };
+      sizes = {
+        applications = 11;
+        terminal = 12;
+        desktop = 11;
+        popups = 11;
       };
     };
 
@@ -29,6 +39,8 @@
       name = "Bibata-Modern-Classic";
       size = 24;
     };
+
+    targets.firefox.enable = false; # Запрещаем Stylix перезаписывать userChrome
     targets.gtk.enable = true;
     targets.qt.enable = true;
     targets.fuzzel.enable = false;

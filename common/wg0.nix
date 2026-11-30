@@ -11,7 +11,7 @@
 
     peers = [
       {
-        publicKey = "1i6fEQiE/T4Zgrlps54b810socTal52qacg3ejihwWY=";
+        publicKey = "1i6fEQiE/T4Zgrlps54b81OsocTal52qacg3ejihwWY=";
         allowedIPs = ["10.0.0.1/32"];
       }
     ];
