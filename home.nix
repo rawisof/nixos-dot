@@ -15,6 +15,7 @@
     ./user-set/niri.nix
     ./user-set/git.nix
     ./user-set/firefox.nix
+    ./user-set/obsidian.nix
   ];
 
   home.username = "joke";
@@ -47,7 +48,6 @@
     pkgs.vscodium
     pkgs.cava
     pkgs.quickshell
-    pkgs.dex
   ];
 
   programs.zoxide = {
