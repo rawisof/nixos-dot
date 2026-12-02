@@ -1,11 +1,12 @@
-{ config, pkgs, ... }:
-
-let
+{
+  config,
+  pkgs,
+  ...
+}: let
   cursorPkg = pkgs.catppuccin-cursors.mochaMauve;
   cursorTheme = "catppuccin-mocha-mauve-cursors";
   cursorSize = 24;
-in
-{
+in {
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;
