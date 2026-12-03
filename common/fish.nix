@@ -1,7 +1,9 @@
-{config, pkgs, lib, ... }: 
-
 {
-
+  config,
+  pkgs,
+  lib,
+  ...
+}: {
   programs.fish = {
     enable = true;
     interactiveShellInit = ''
@@ -10,7 +12,6 @@
   };
 
   environment.systemPackages = with pkgs; [
-    ...
     fishPlugins.done
     fishPlugins.fzf-fish
     fishPlugins.forgit
@@ -19,7 +20,6 @@
     fishPlugins.grc
     grc
     # Use 3rd-party fish plugins manually packaged.
-    (pkgs.callPackage ../fish-colored-man.nix { inherit (pkgs.fishPlugins) buildFishPlugin; } )
+    # (pkgs.callPackage ../fish-colored-man.nix {inherit (pkgs.fishPlugins) buildFishPlugin;})
   ];
-
 }

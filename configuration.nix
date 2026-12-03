@@ -17,6 +17,7 @@
     ./common/zram.nix
     ./common/wg0.nix
     ./common/qemu.nix
+    ./common/fish.nix
   ];
 
   # Use the systemd-boot EFI boot loader.
@@ -95,7 +96,7 @@
   users.users.joke = {
     isNormalUser = true;
     extraGroups = ["wheel" "audio" "users" "video" "vboxusers" "libvirtd" "kvm" "podman"];
-    shell = pkgs.zsh;
+    shell = pkgs.fish;
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMFJxZ2K21plISZimBYiJTqd74fv1WpVIdEnYZOtjk+S joke@nixos-btw"
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAP9iobwD6AU3blJOmHboKnfPOD2ZlNQ+RyvueRiTa8l thinkpad x220"

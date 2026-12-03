@@ -48,5 +48,6 @@
     targets.helix.enable = true;
     targets.mako.enable = true;
     targets.waybar.enable = true;
+    targets.obsidian.enable = true;
   };
 }
