@@ -16,6 +16,7 @@
     ./user-set/git.nix
     ./user-set/firefox.nix
     ./user-set/obsidian.nix
+    ./user-set/fish.nix
   ];
 
   home.username = "joke";
@@ -52,6 +53,7 @@
 
   programs.zoxide = {
     enable = true;
+    enableFishIntegration = true;
     enableZshIntegration = true;
     enableBashIntegration = true;
     options = [

@@ -17,7 +17,6 @@
     ./common/zram.nix
     ./common/wg0.nix
     ./common/qemu.nix
-    ./common/fish.nix
   ];
 
   # Use the systemd-boot EFI boot loader.
@@ -139,6 +138,7 @@
     wineWow64Packages.stable
     winetricks
     cargo
+    grc
   ];
 
   fonts.packages = with pkgs; [
