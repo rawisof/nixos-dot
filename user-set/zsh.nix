@@ -24,7 +24,4 @@
     history.ignoreAllDups = true;
     history.path = "$HOME/.zsh_history";
   };
-  programs.starship = {
-    enable = true;
-  };
 }

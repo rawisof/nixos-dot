@@ -15,16 +15,12 @@
 
     fonts = {
       monospace = {
-        package = pkgs.dejavu_fonts;
-        name = "DejaVu Sans Mono";
+        package = pkgs.nerd-fonts.iosevka;
+        name = "Iosevka Nerd Font";
       };
       sansSerif = {
         package = pkgs.nerd-fonts.iosevka;
         name = "Iosevka Nerd Font";
-      };
-      serif = {
-        package = pkgs.dejavu_fonts;
-        name = "DejaVu Serif";
       };
       sizes = {
         applications = 11;
@@ -40,11 +36,10 @@
       size = 24;
     };
 
-    targets.firefox.enable = false; # Запрещаем Stylix перезаписывать userChrome
     targets.gtk.enable = true;
     targets.qt.enable = true;
     targets.fuzzel.enable = false;
-    targets.ghostty.enable = false;
+    targets.ghostty.enable = true;
     targets.helix.enable = true;
     targets.mako.enable = true;
     targets.waybar.enable = true;

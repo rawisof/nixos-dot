@@ -6,8 +6,7 @@
   programs.ghostty = {
     enable = true;
     settings = {
-      theme = "Catppuccin Mocha";
-      font-family = "Fantasque Sans Mono";
+      font-family = "Iosevka Nerd Font";
       font-size = "18";
     };
   };

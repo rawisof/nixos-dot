@@ -92,6 +92,8 @@
     defaultNetwork.settings.dns_enabled = true;
   };
 
+  programs.fish.enable = true;
+
   users.users.joke = {
     isNormalUser = true;
     extraGroups = ["wheel" "audio" "users" "video" "vboxusers" "libvirtd" "kvm" "podman"];

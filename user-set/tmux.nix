@@ -28,6 +28,9 @@
       # Поддержка TrueColor для Ghostty / Niri
       set -ag terminal-overrides ",xterm-256color:RGB,xterm-ghostty:RGB"
 
+       set -g default-shell ${pkgs.fish}/bin/fish
+       set -g default-command ${pkgs.fish}/bin/fish
+
       # Расположение панели сверху и нумерация панелей с 1
       set -g status-position top
       set -g pane-base-index 1
