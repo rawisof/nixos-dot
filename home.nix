@@ -17,6 +17,8 @@
     ./user-set/firefox.nix
     ./user-set/obsidian.nix
     ./user-set/fish.nix
+    ./user-set/mango.nix
+    ./user-set/noctalia.nix
   ];
 
   home.username = "joke";
@@ -39,6 +41,7 @@
     pkgs.grim
     pkgs.slurp
     pkgs.wlogout
+    pkgs.wl-clipboard
     pkgs.onlyoffice-desktopeditors
     pkgs.ayugram-desktop
     pkgs.jq
@@ -49,6 +52,8 @@
     pkgs.vscodium
     pkgs.cava
     pkgs.quickshell
+    pkgs.amnezia-vpn
+    pkgs.bat
   ];
 
   programs.zoxide = {

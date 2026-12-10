@@ -1,179 +1,155 @@
-"$schema" = 'https://starship.rs/config-schema.json'
+"$schema" = 'https://starship.rs'
 
-palette = "tokyo-night"
+palette = "ayu-dark"
 
-format = '$all$directory$character'
+# Левая часть: скругленный старт  и монолитная стрелка Powerline  без ❯
+format = """
+[](orange)\
+[ ](bg:orange fg:crust)\
+[](fg:orange bg:blue)\
+$directory\
+$character"""
+
+# Правая часть: скругленные блоки, направленные влево ( ... )
+right_format = """
+$cmd_duration\
+$nix_shell\
+$python\
+$rust\
+$golang\
+$nodejs\
+$lua\
+$zig\
+$java\
+$kotlin\
+$dart\
+$dotnet\
+$php\
+$cmake\
+$typst\
+$git_branch\
+$git_status"""
+
 add_newline = false
 
-[palettes.tokyo-night]
-rosewater = "#f7768e" # Используется оригинальный красный/розовый акцент
-flamingo = "#ff9e64"  # Оранжевый акцент
-pink = "#bb9af7"      # Маджента / Светло-фиолетовый
-mauve = "#9d7cd8"     # Более глубокий фиолетовый
-red = "#f7768e"       # Яркий красный
-maroon = "#db4b4b"    # Темно-красный / Штормовой
-peach = "#e0af68"     # Желто-оранжевый
-yellow = "#0db9d7"    # В Tokyo Night желтый специфичен, часто заменяют на Cyan
-green = "#9ece6a"     # Зеленый неоновый
-teal = "#73daca"      # Бирюзовый / Teal
-sky = "#b4f9f8"       # Светло-голубой / Сине-зеленый
-sapphire = "#2ac3de"  # Насыщенный циан
-blue = "#7aa2f7"      # Основной синий акцент
-lavender = "#7dcfff"  # Светло-синий / Лавандовый
-text = "#c0caf5"      # Основной текст (Foreground)
-subtext1 = "#a9b1d6"  # Светлый комментарий / Текст 2
-subtext0 = "#9aa5ce"  # Темный комментарий / Текст 3
-overlay2 = "#565f89"  # Серый с синим оттенком
-overlay1 = "#444b6a"  # Промежуточный серый
-overlay0 = "#3b4261"  # Светлая граница / Выделение
-surface2 = "#2e3c64"  # Синий элемент интерфейса
-surface1 = "#24283b"  # Темный элемент интерфейса
-surface0 = "#1f2335"  # Промежуточный фон (более светлый)
-base = "#1a1b26"      # Основной фон (Background)
-mantle = "#16161e"    # Темный фон (Sidebar/Дерево файлов)
-crust = "#101014"     # Самый темный фон (Статусбар/Терминал)
+[palettes.ayu-dark]
+crust = "#080a0e"
+base = "#0b0e14"
+surface0 = "#131721"
+surface1 = "#1c222e"
+text = "#bfbdb6"
+subtext0 = "#acb6bf"
+subtext1 = "#6c7380"
+orange = "#ffb454"
+peach = "#ff8f40"
+yellow = "#e6b450"
+green = "#aad94c"
+teal = "#95e6cb"
+sky = "#73b8ff"
+blue = "#59c2ff"
+lavender = "#d2a6ff"
+red = "#f07178"
+
+# ── ЛЕВАЯ ЧАСТЬ ──
 
 [directory]
-truncation_length = 4
-style = "bold lavender"
+truncation_length = 3
+truncation_symbol = "…/"
+style = "bg:blue fg:crust bold"
+format = "[ $path ]($style)"
 
+# Завершающий треугольник Powerline (меняет цвет при ошибке)
 [character]
-success_symbol = "[[ ](green) ❯](peach)"
-error_symbol = "[[ ](red) ❯](peach)"
-vimcmd_symbol = "[ ❮](subtext1)" # For use with zsh-vi-mode
+success_symbol = "[](fg:blue) "
+error_symbol = "[](fg:red) "
+vimcmd_symbol = "[](fg:green) "
 
-[hostname]
-ssh_only = false
-style = 'bold green'
-format = '[$hostname$ssh_symbol]($style) '
-ssh_symbol = ' 󰣀 '
+# ── ПРАВАЯ ЧАСТЬ (направлена влево , скруглена справа ) ──
 
-[username]
-show_always = true
-format = '[$user]($style)[@]($style)'
-style_user = 'bold green'
-
+# Git: фиолетовый блок (или единая темная подложка surface0 с цветным текстом)
 [git_branch]
-style = "bold mauve"
+symbol = " "
+style = "bg:surface0 fg:lavender bold"
+format = " [](fg:surface0)[ $symbol$branch ]($style)"
 
 [git_status]
-style = 'bold mauve'
+style = "bg:surface0 fg:peach bold"
+format = '([\[$all_status$ahead_behind\] ]($style))[](fg:surface0)'
 
-[bun]
-disabled = true
+# Индикатор nix-shell / nix develop
+[nix_shell]
+symbol = " "
+style = "bg:surface0 fg:sky bold"
+format = " [](fg:surface0)[ $symbol$state ]($style)[](fg:surface0)"
 
-[buf]
-disabled = true
+# Время выполнения долгих команд (от 2 секунд)
+[cmd_duration]
+min_time = 2000
+style = "bg:surface0 fg:yellow"
+format = " [](fg:surface0)[    $duration ]($style)[](fg:surface0)"
 
-[cmake]
-
-[cobol]
-disabled = true
-
-[crystal]
-disabled = true
-
-[daml]
-disabled = true
-
-[dart]
-
-[deno]
-disabled = true
-
-[dotnet]
-
-[elixir]
-disabled = true
-
-[elm]
-disabled = true
-
-[erlang]
-disabled = true
-
-[fennel]
-disabled = true
-
-[gleam]
-disabled = true
-
-[golang]
-
-[gradle]
-disabled = true
-
-[haxe]
-disabled = true
-
-[helm]
-disabled = true
-
-[java]
-
-[julia]
-disabled = true
-
-[kotlin]
-
-[lua]
-
-[meson]
-
-[nim]
-
-[nodejs]
-
-[ocaml]
-disabled = true
-
-[opa]
-disabled = true
-
-[perl]
-
-[pulumi]
-disabled = true
-
-[purescript]
-disabled = true
-
+# Компактные языки в едином стиле с правым блоком tmux
 [python]
-
-[quarto]
-disabled = true
-
-[raku]
-disabled = true
-
-[red]
-disabled = true
-
-[rlang]
-disabled = true
-
-[ruby]
-disabled = true
+symbol = " "
+style = "bg:surface0 fg:yellow"
+format = " [](fg:surface0)[ $symbol$version ]($style)[](fg:surface0)"
 
 [rust]
+symbol = " "
+style = "bg:surface0 fg:peach"
+format = " [](fg:surface0)[ $symbol$version ]($style)[](fg:surface0)"
 
-[solidity]
-disabled = true
+[golang]
+symbol = " "
+style = "bg:surface0 fg:sky"
+format = " [](fg:surface0)[ $symbol$version ]($style)[](fg:surface0)"
 
-[typst]
+[nodejs]
+symbol = " "
+style = "bg:surface0 fg:green"
+format = " [](fg:surface0)[ $symbol$version ]($style)[](fg:surface0)"
 
-[swift]
-disabled = true
-
-[vagrant]
-disabled = true
-
-[vlang]
-disabled = true
+[lua]
+symbol = " "
+style = "bg:surface0 fg:blue"
+format = " [](fg:surface0)[ $symbol$version ]($style)[](fg:surface0)"
 
 [zig]
+symbol = " "
+style = "bg:surface0 fg:orange"
+format = " [](fg:surface0)[ $symbol$version ]($style)[](fg:surface0)"
+
+[java]
+symbol = " "
+style = "bg:surface0 fg:red"
+format = " [](fg:surface0)[ $symbol$version ]($style)[](fg:surface0)"
+
+[kotlin]
+symbol = " "
+style = "bg:surface0 fg:lavender"
+format = " [](fg:surface0)[ $symbol$version ]($style)[](fg:surface0)"
+
+[dart]
+symbol = " "
+style = "bg:surface0 fg:blue"
+format = " [](fg:surface0)[ $symbol$version ]($style)[](fg:surface0)"
+
+[dotnet]
+symbol = " "
+style = "bg:surface0 fg:lavender"
+format = " [](fg:surface0)[ $symbol$version ]($style)[](fg:surface0)"
 
 [php]
+symbol = " "
+style = "bg:surface0 fg:lavender"
+format = " [](fg:surface0)[ $symbol$version ]($style)[](fg:surface0)"
 
+[cmake]
+symbol = " "
+style = "bg:surface0 fg:subtext0"
+format = " [](fg:surface0)[ $symbol$version ]($style)[](fg:surface0)"
 
-
+[typst]
+symbol = " "
+style = "bg:surface0 fg:teal"
+format = " [](fg:surface0)[ $symbol$version ]($style)[](fg:surface0)"

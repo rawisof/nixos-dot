@@ -26,11 +26,6 @@
       "default-timeout" = 5000;
       "ignore-timeout" = true;
       format = "<b>%a • %s</b>\\n%b";
-
-      "urgency=high" = {
-        "border-color" = "#ff5555";
-        "default-timeout" = 0;
-      };
     };
   };
 }

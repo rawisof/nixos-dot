@@ -1,4 +1,4 @@
-// Конфигурация Niri в стиле Catppuccin Mocha + кастомные шейдеры
+// Конфигурация Niri в стиле Ayu Dark + расширенные плавные анимации и шейдеры
 
 prefer-no-csd
 
@@ -41,8 +41,9 @@ layout {
 
     focus-ring {
         width 3
-        active-gradient from="#cba6f7" to="#74c7ec" angle=45
-        inactive-color "#45475a"
+        // Градиент Ayu Dark: золотисто-оранжевый -> персиковый
+        active-gradient from="#ffb454" to="#ff8f40" angle=45
+        inactive-color "#1c222e"
     }
 
     border {
@@ -51,24 +52,24 @@ layout {
     
     shadow {
         on
-        softness 24
+        softness 28
         spread 4
         offset x=0 y=6
-        color "#11111b99"
+        color "#080a0eaa"
     }
 }
 
 // Настройка фона и воркспейсов в режиме Overview (Mod+O)
 overview {
     zoom 0.5
-    backdrop-color "#11111b"
+    backdrop-color "#080a0e"
 
     workspace-shadow {
         on
-        softness 40
+        softness 44
         spread 10
         offset x=0 y=10
-        color "#11111bcc"
+        color "#080a0edd"
     }
 }
 
@@ -78,79 +79,113 @@ layer-rule {
 }
 
 
-spawn-sh-at-startup "awww-daemon && sleep 0.2 && awww img /home/joke/nixos-dot/nix-chan.png"
-spawn-at-startup "quickshell" "--config" "/home/joke/quickshell/"
-
 hotkey-overlay {
     skip-at-startup
 }
 
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
-// Плавные spring-анимации + кастомный GLSL-шейдер закрытия в правый верхний угол
+// Сверхплавные анимации (damping-ratio ~0.94 убирает резкие рывки и отскоки)
 animations {
-    slowdown 1.0
+    slowdown 1.1
 
+    // Переключение рабочих столов
     workspace-switch {
-        spring damping-ratio=0.85 stiffness=600 epsilon=0.0001
+        spring damping-ratio=0.94 stiffness=400 epsilon=0.0001
     }
 
+    // Горизонтальное скольжение ленты окон
     horizontal-view-movement {
-        spring damping-ratio=0.85 stiffness=550 epsilon=0.0001
+        spring damping-ratio=0.94 stiffness=380 epsilon=0.0001
     }
 
+    // Перемещение окон и колонок
     window-movement {
-        spring damping-ratio=0.85 stiffness=600 epsilon=0.0001
+        spring damping-ratio=0.94 stiffness=400 epsilon=0.0001
     }
 
+    // Плавный вход и выход из режима Overview (Mod+O)
+    overview-open-close {
+        spring damping-ratio=0.95 stiffness=420 epsilon=0.0001
+    }
+
+    // Плавное появление оверлея скриншотов
+    screenshot-ui-open {
+        duration-ms 250
+        curve "ease-out-cubic"
+    }
+
+    // Уведомления об ошибках конфигурации
+    config-notification-open-close {
+        spring damping-ratio=0.92 stiffness=450 epsilon=0.0001
+    }
+
+    // Плавное изменение размера окна с кроссфейдом старого и нового содержимого
     window-resize {
-        spring damping-ratio=0.85 stiffness=600 epsilon=0.0001
+        spring damping-ratio=0.95 stiffness=400 epsilon=0.0001
+
+        custom-shader r"
+            vec4 resize_color(vec3 coords_curr_geo, vec3 size_curr_geo) {
+                vec3 coords_next_geo = niri_curr_geo_to_next_geo * coords_curr_geo;
+
+                vec3 coords_prev_tex = niri_geo_to_tex_prev * coords_curr_geo;
+                vec3 coords_next_tex = niri_geo_to_tex_next * coords_next_geo;
+
+                vec4 color_prev = texture2D(niri_tex_prev, coords_prev_tex.st);
+                vec4 color_next = texture2D(niri_tex_next, coords_next_tex.st);
+
+                // Плавное перетекание старой текстуры в новую без скачков
+                float p = smoothstep(0.0, 1.0, niri_clamped_progress);
+                return mix(color_prev, color_next, p);
+            }
+        "
     }
 
     // Сворачивание окна через правый верхний угол (координата UV: x=1.0, y=0.0)
     window-close {
-        duration-ms 280
+        duration-ms 340
         curve "ease-out-cubic"
 
         custom-shader r"
             vec4 close_color(vec3 coords_geo, vec3 size_geo) {
                 float p = niri_clamped_progress;
 
-                // Кубическое ускорение к концу анимации
-                float ease = p * p * (2.2 - 1.2 * p);
+                // Мягкое S-образное замедление и ускорение
+                float ease = smoothstep(0.0, 1.0, p);
+                ease = mix(ease, p * p, 0.3);
 
-                // Минимальный масштаб, чтобы окно ушло в точку
                 float scale = max(1.0 - ease, 0.001);
 
                 // Опорная точка: правый верхний угол (1.0, 0.0)
                 vec2 pivot = vec2(1.0, 0.0);
                 vec2 uv = pivot + (coords_geo.xy - pivot) / scale;
 
-                // Отсекаем всё, что выходит за границы сжимающегося окна
                 if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
                     return vec4(0.0);
                 }
 
-                // Получаем цвет пикселя из текстуры окна
                 vec3 coords_tex = niri_geo_to_tex * vec3(uv, 1.0);
                 vec4 color = texture2D(niri_tex, coords_tex.st);
 
-                // Лёгкое затухание в самом конце пути
-                float alpha = 1.0 - smoothstep(0.65, 1.0, p);
+                // Плавное затухание во второй половине пути
+                float alpha = 1.0 - smoothstep(0.4, 1.0, p);
                 return color * alpha;
             }
         "
     }
 
-    // Симметричное разворачивание нового окна из правого верхнего угла
+    // Симметричное и мягкое разворачивание нового окна из правого верхнего угла
     window-open {
-        duration-ms 260
-        curve "ease-out-expo"
+        duration-ms 320
+        curve "ease-out-cubic"
 
         custom-shader r"
             vec4 open_color(vec3 coords_geo, vec3 size_geo) {
                 float p = niri_clamped_progress;
-                float scale = max(p, 0.001);
+
+                // Плавная кубическая кривая без резкого старта
+                float ease = 1.0 - pow(1.0 - p, 3.0);
+                float scale = max(ease, 0.001);
 
                 vec2 pivot = vec2(1.0, 0.0);
                 vec2 uv = pivot + (coords_geo.xy - pivot) / scale;
@@ -162,7 +197,8 @@ animations {
                 vec3 coords_tex = niri_geo_to_tex * vec3(uv, 1.0);
                 vec4 color = texture2D(niri_tex, coords_tex.st);
 
-                float alpha = smoothstep(0.0, 0.35, p);
+                // Мягкое проявление прозрачности
+                float alpha = smoothstep(0.0, 0.45, p);
                 return color * alpha;
             }
         "
@@ -275,23 +311,19 @@ binds {
     Mod+Shift+Page_Up   { move-workspace-up; }
     Mod+Shift+U         { move-workspace-down; }
     Mod+Shift+I         { move-workspace-up; }
-
     // Колесо мыши
     Mod+WheelScrollDown      cooldown-ms=150 { focus-workspace-down; }
     Mod+WheelScrollUp        cooldown-ms=150 { focus-workspace-up; }
     Mod+Ctrl+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
     Mod+Ctrl+WheelScrollUp   cooldown-ms=150 { move-column-to-workspace-up; }
-
     Mod+WheelScrollRight      { focus-column-right; }
     Mod+WheelScrollLeft       { focus-column-left; }
     Mod+Ctrl+WheelScrollRight { move-column-right; }
     Mod+Ctrl+WheelScrollLeft  { move-column-left; }
-
     Mod+Shift+WheelScrollDown      { focus-column-right; }
     Mod+Shift+WheelScrollUp        { focus-column-left; }
     Mod+Ctrl+Shift+WheelScrollDown { move-column-right; }
     Mod+Ctrl+Shift+WheelScrollUp   { move-column-left; }
-
     // Переключение воркспейсов по номерам
     Mod+1 { focus-workspace 1; }
     Mod+2 { focus-workspace 2; }

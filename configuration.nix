@@ -43,10 +43,6 @@
   # Enable the X11 windowing system.
   # services.xserver.enable = true;
 
-  systemd.user.tmpfiles.rules = [
-    "L+ /home/alice/.config/starship.toml - - - - ${./config/starship/starship.toml}"
-  ];
-
   # Enable CUPS to print documents.
   services.printing.enable = true;
 
@@ -114,6 +110,8 @@
     extraPortals = [pkgs.xdg-desktop-portal-gtk];
     config.common.default = "*";
   };
+
+  programs.mango.enable = true;
 
   virtualisation.virtualbox.host.enable = true;
   virtualisation.virtualbox.host.enableExtensionPack = true;

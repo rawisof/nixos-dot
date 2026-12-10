@@ -6,8 +6,8 @@
   stylix = {
     enable = true;
 
-    image = ../wall1.png;
-    base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
+    image = ../wall2.png;
+    base16Scheme = "${pkgs.base16-schemes}/share/themes/ayu-dark.yaml";
 
     polarity = "dark";
 
@@ -15,12 +15,12 @@
 
     fonts = {
       monospace = {
-        package = pkgs.nerd-fonts.iosevka;
-        name = "Iosevka Nerd Font";
+        package = pkgs.nerd-fonts.hack; # или caskaydia-cove, hack, victor-mono, maple-mono
+        name = "FiraCode Nerd Font";
       };
       sansSerif = {
-        package = pkgs.nerd-fonts.iosevka;
-        name = "Iosevka Nerd Font";
+        package = pkgs.ibm-plex; # или pkgs.ibm-plex, pkgs.source-sans-pro
+        name = "Inter";
       };
       sizes = {
         applications = 11;

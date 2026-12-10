@@ -4,34 +4,21 @@
   lib,
   ...
 }: let
-  # Палитра Catppuccin Mocha
-  mocha = {
-    rosewater = "#f5e0dc";
-    flamingo = "#f2cdcd";
-    pink = "#f5c2e7";
-    mauve = "#cba6f7";
-    red = "#f38ba8";
-    maroon = "#eba0ac";
-    peach = "#fab387";
-    yellow = "#f9e2af";
-    green = "#a6e3a1";
-    teal = "#94e2d5";
-    sky = "#89dceb";
-    sapphire = "#74c7ec";
-    blue = "#89b4fa";
-    lavender = "#b4befe";
-    text = "#cdd6f4";
-    subtext1 = "#bac2de";
-    subtext0 = "#a6adc8";
-    overlay2 = "#9399b2";
-    overlay1 = "#7f849c";
-    overlay0 = "#6c7086";
-    surface2 = "#585b70";
-    surface1 = "#45475a";
-    surface0 = "#313244";
-    base = "#1e1e2e";
-    mantle = "#181825";
-    crust = "#11111b";
+  # Официальная палитра Ayu Dark
+  ayu = {
+    bg = "#0b0e14"; # Основной фон (бывший base)
+    mantle = "#080a0e"; # Самый темный фон для панели вкладок (бывший crust)
+    panel = "#0f131a"; # Фон выпадающих меню и полей ввода (бывший mantle)
+    surface0 = "#131721"; # Выделение / hover (бывший surface0)
+    surface1 = "#1c222e"; # Границы и активные элементы (бывший surface1)
+    surface2 = "#272e3d"; # Второстепенные границы
+    text = "#bfbdb6"; # Основной текст
+    subtext0 = "#acb6bf"; # Второстепенный текст
+    overlay0 = "#565b66"; # Приглушенный текст / иконки
+    accent = "#ffb454"; # Фирменный оранжевый Ayu (главный акцент)
+    blue = "#59c2ff"; # Голубой
+    red = "#f07178"; # Кораллово-красный (ошибки / исключения защиты)
+    green = "#aad94c"; # Зеленый
   };
 in {
   programs.librewolf = {
@@ -76,50 +63,50 @@ in {
       # Стили самого интерфейса браузера (панели, вкладки, адресная строка, меню)
       userChrome = ''
         :root {
-          --ctp-base: ${mocha.base};
-          --ctp-mantle: ${mocha.mantle};
-          --ctp-crust: ${mocha.crust};
-          --ctp-surface0: ${mocha.surface0};
-          --ctp-surface1: ${mocha.surface1};
-          --ctp-surface2: ${mocha.surface2};
-          --ctp-text: ${mocha.text};
-          --ctp-subtext0: ${mocha.subtext0};
-          --ctp-overlay0: ${mocha.overlay0};
-          --ctp-accent: ${mocha.mauve};
-          --ctp-blue: ${mocha.blue};
-          --ctp-red: ${mocha.red};
+          --ayu-bg: ${ayu.bg};
+          --ayu-mantle: ${ayu.mantle};
+          --ayu-panel: ${ayu.panel};
+          --ayu-surface0: ${ayu.surface0};
+          --ayu-surface1: ${ayu.surface1};
+          --ayu-surface2: ${ayu.surface2};
+          --ayu-text: ${ayu.text};
+          --ayu-subtext0: ${ayu.subtext0};
+          --ayu-overlay0: ${ayu.overlay0};
+          --ayu-accent: ${ayu.accent};
+          --ayu-blue: ${ayu.blue};
+          --ayu-red: ${ayu.red};
 
-          --toolbar-bgcolor: var(--ctp-base) !important;
-          --toolbar-color: var(--ctp-text) !important;
-          --toolbar-field-background-color: var(--ctp-mantle) !important;
-          --toolbar-field-color: var(--ctp-text) !important;
-          --toolbar-field-border-color: var(--ctp-surface0) !important;
-          --toolbar-field-focus-background-color: var(--ctp-crust) !important;
-          --toolbar-field-focus-border-color: var(--ctp-accent) !important;
-          --lwt-accent-color: var(--ctp-crust) !important;
-          --lwt-text-color: var(--ctp-text) !important;
-          --lwt-selected-tab-background-color: var(--ctp-base) !important;
-          --tab-selected-bgcolor: var(--ctp-base) !important;
-          --tab-selected-textcolor: var(--ctp-text) !important;
-          --arrowpanel-background: var(--ctp-mantle) !important;
-          --arrowpanel-color: var(--ctp-text) !important;
-          --arrowpanel-border-color: var(--ctp-surface0) !important;
-          --panel-item-hover-bgcolor: var(--ctp-surface0) !important;
-          --panel-item-active-bgcolor: var(--ctp-surface1) !important;
-          --sidebar-background-color: var(--ctp-mantle) !important;
-          --sidebar-text-color: var(--ctp-text) !important;
-          --sidebar-border-color: var(--ctp-surface0) !important;
-          --chrome-content-separator-color: var(--ctp-surface0) !important;
-          --focus-outline-color: var(--ctp-accent) !important;
+          --toolbar-bgcolor: var(--ayu-bg) !important;
+          --toolbar-color: var(--ayu-text) !important;
+          --toolbar-field-background-color: var(--ayu-panel) !important;
+          --toolbar-field-color: var(--ayu-text) !important;
+          --toolbar-field-border-color: var(--ayu-surface1) !important;
+          --toolbar-field-focus-background-color: var(--ayu-mantle) !important;
+          --toolbar-field-focus-border-color: var(--ayu-accent) !important;
+          --lwt-accent-color: var(--ayu-mantle) !important;
+          --lwt-text-color: var(--ayu-text) !important;
+          --lwt-selected-tab-background-color: var(--ayu-bg) !important;
+          --tab-selected-bgcolor: var(--ayu-bg) !important;
+          --tab-selected-textcolor: var(--ayu-text) !important;
+          --arrowpanel-background: var(--ayu-panel) !important;
+          --arrowpanel-color: var(--ayu-text) !important;
+          --arrowpanel-border-color: var(--ayu-surface1) !important;
+          --panel-item-hover-bgcolor: var(--ayu-surface0) !important;
+          --panel-item-active-bgcolor: var(--ayu-surface1) !important;
+          --sidebar-background-color: var(--ayu-panel) !important;
+          --sidebar-text-color: var(--ayu-text) !important;
+          --sidebar-border-color: var(--ayu-surface1) !important;
+          --chrome-content-separator-color: var(--ayu-surface0) !important;
+          --focus-outline-color: var(--ayu-accent) !important;
         }
 
         /* Верхняя панель и фон вкладок */
         #navigator-toolbox {
-          background-color: var(--ctp-crust) !important;
-          border-bottom: 1px solid var(--ctp-surface0) !important;
+          background-color: var(--ayu-mantle) !important;
+          border-bottom: 1px solid var(--ayu-surface0) !important;
         }
 
-        /* Вкладки: скругление, контраст активной вкладки и акцентная полоска */
+        /* Вкладки: скругление, контраст активной вкладки и оранжевая акцентная полоска */
         .tabbrowser-tab .tab-background {
           border-radius: 8px !important;
           margin-block: 3px !important;
@@ -127,56 +114,56 @@ in {
         }
 
         .tabbrowser-tab:hover:not([selected]) .tab-background {
-          background-color: var(--ctp-surface0) !important;
+          background-color: var(--ayu-surface0) !important;
         }
 
         .tabbrowser-tab[selected] .tab-background {
-          background-color: var(--ctp-base) !important;
-          outline: 1px solid var(--ctp-surface1) !important;
-          box-shadow: inset 0 2px 0 0 var(--ctp-accent) !important;
+          background-color: var(--ayu-bg) !important;
+          outline: 1px solid var(--ayu-surface1) !important;
+          box-shadow: inset 0 2px 0 0 var(--ayu-accent) !important;
         }
 
         .tabbrowser-tab[selected] .tab-label {
-          color: var(--ctp-accent) !important;
+          color: var(--ayu-accent) !important;
           font-weight: 600 !important;
         }
 
         /* Адресная строка (URLbar) */
         #urlbar-background {
-          background-color: var(--ctp-mantle) !important;
-          border: 1px solid var(--ctp-surface0) !important;
+          background-color: var(--ayu-panel) !important;
+          border: 1px solid var(--ayu-surface1) !important;
           border-radius: 8px !important;
         }
 
         #urlbar[focused="true"] > #urlbar-background {
-          background-color: var(--ctp-crust) !important;
-          border-color: var(--ctp-accent) !important;
-          box-shadow: 0 0 0 1px var(--ctp-accent) !important;
+          background-color: var(--ayu-mantle) !important;
+          border-color: var(--ayu-accent) !important;
+          box-shadow: 0 0 0 1px var(--ayu-accent) !important;
         }
 
         #urlbar-results .urlbarView-row[selected] {
-          background-color: var(--ctp-surface0) !important;
-          color: var(--ctp-text) !important;
+          background-color: var(--ayu-surface0) !important;
+          color: var(--ayu-text) !important;
           border-radius: 6px !important;
         }
 
         /* Контекстные меню */
         menupopup {
-          --panel-background: var(--ctp-mantle) !important;
-          --panel-color: var(--ctp-text) !important;
-          --panel-border-color: var(--ctp-surface0) !important;
-          --menuitem-hover-background-color: var(--ctp-surface0) !important;
+          --panel-background: var(--ayu-panel) !important;
+          --panel-color: var(--ayu-text) !important;
+          --panel-border-color: var(--ayu-surface1) !important;
+          --menuitem-hover-background-color: var(--ayu-surface0) !important;
         }
 
         /* Панель закладок */
         #PersonalToolbar {
-          background-color: var(--ctp-base) !important;
-          color: var(--ctp-subtext0) !important;
+          background-color: var(--ayu-bg) !important;
+          color: var(--ayu-subtext0) !important;
         }
 
         /* Индикатор приватности / защиты */
         #tracking-protection-icon-container[hasException] #tracking-protection-icon {
-          fill: var(--ctp-red) !important;
+          fill: var(--ayu-red) !important;
         }
       '';
 
@@ -184,28 +171,28 @@ in {
       userContent = ''
         @-moz-document url("about:newtab"), url("about:home"), url("about:privatebrowsing") {
           body {
-            background-color: ${mocha.base} !important;
-            color: ${mocha.text} !important;
-            --newtab-background-color: ${mocha.base} !important;
-            --newtab-background-color-secondary: ${mocha.mantle} !important;
-            --newtab-text-primary-color: ${mocha.text} !important;
-            --newtab-text-secondary-color: ${mocha.subtext0} !important;
-            --newtab-primary-action-background: ${mocha.mauve} !important;
+            background-color: ${ayu.bg} !important;
+            color: ${ayu.text} !important;
+            --newtab-background-color: ${ayu.bg} !important;
+            --newtab-background-color-secondary: ${ayu.panel} !important;
+            --newtab-text-primary-color: ${ayu.text} !important;
+            --newtab-text-secondary-color: ${ayu.subtext0} !important;
+            --newtab-primary-action-background: ${ayu.accent} !important;
           }
         }
 
         @-moz-document url-prefix("about:preferences"), url-prefix("about:config"), url-prefix("about:addons") {
           :root {
-            --in-content-page-background: ${mocha.base} !important;
-            --in-content-page-color: ${mocha.text} !important;
-            --in-content-box-background: ${mocha.mantle} !important;
-            --in-content-box-border-color: ${mocha.surface0} !important;
-            --in-content-button-background: ${mocha.surface0} !important;
-            --in-content-button-background-hover: ${mocha.surface1} !important;
-            --in-content-primary-button-background: ${mocha.mauve} !important;
-            --in-content-primary-button-text-color: ${mocha.crust} !important;
-            --in-content-accent-color: ${mocha.mauve} !important;
-            --in-content-table-background: ${mocha.mantle} !important;
+            --in-content-page-background: ${ayu.bg} !important;
+            --in-content-page-color: ${ayu.text} !important;
+            --in-content-box-background: ${ayu.panel} !important;
+            --in-content-box-border-color: ${ayu.surface1} !important;
+            --in-content-button-background: ${ayu.surface0} !important;
+            --in-content-button-background-hover: ${ayu.surface1} !important;
+            --in-content-primary-button-background: ${ayu.accent} !important;
+            --in-content-primary-button-text-color: ${ayu.mantle} !important;
+            --in-content-accent-color: ${ayu.accent} !important;
+            --in-content-table-background: ${ayu.panel} !important;
           }
         }
       '';
