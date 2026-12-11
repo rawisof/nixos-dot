@@ -126,6 +126,5 @@ in {
 
   home.sessionVariables = {
     MANPAGER = "bat -pl man";
-    BAT_THEME = "ayu-dark";
   };
 }

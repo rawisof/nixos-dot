@@ -37,6 +37,8 @@
     };
 
     targets.gtk.enable = true;
+    targets.rofi.enable = false;
+    targets.librewolf.enable = false;
     targets.qt.enable = true;
     targets.ghostty.enable = true;
     targets.helix.enable = true;
