@@ -26,11 +26,11 @@
 in {
   # ---------- Starship ----------
 
-    programs.starship = {
-      enable = true;
-      enableFishIntegration = true;
-      settings = builtins.fromTOML (builtins.readFile ../config/starship/starship.toml);
-    };
+  programs.starship = {
+    enable = true;
+    enableFishIntegration = true;
+    settings = lib.mkForce (builtins.fromTOML (builtins.readFile ../config/starship/starship.toml));
+  };
 
 
   # ---------- Fish ----------

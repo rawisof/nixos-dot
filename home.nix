@@ -19,6 +19,7 @@
     ./user-set/fish.nix
     ./user-set/mango.nix
     ./user-set/noctalia.nix
+    ./user-set/zathura.nix
   ];
 
   home.username = "joke";
@@ -42,7 +43,6 @@
     pkgs.slurp
     pkgs.wlogout
     pkgs.wl-clipboard
-    pkgs.onlyoffice-desktopeditors
     pkgs.ayugram-desktop
     pkgs.jq
     pkgs.mako
