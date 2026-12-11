@@ -32,7 +32,6 @@ in {
     settings = lib.mkForce (builtins.fromTOML (builtins.readFile ../config/starship/starship.toml));
   };
 
-
   # ---------- Fish ----------
   programs.fish = {
     enable = true;

@@ -6,7 +6,6 @@
   imports = [
     ./user-set/zsh.nix
     ./user-set/ghostty.nix
-    ./user-set/fuzzel.nix
     ./user-set/stylix.nix
     ./user-set/bar.nix
     ./user-set/tmux.nix
