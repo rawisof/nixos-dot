@@ -129,11 +129,9 @@
     htop
     clang
     llvm
-    waybar
     tmux
     cowsay
     feh
-    fuzzel
     xwayland-satellite
     wineWow64Packages.stable
     winetricks

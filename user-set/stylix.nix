@@ -38,11 +38,9 @@
 
     targets.gtk.enable = true;
     targets.qt.enable = true;
-    targets.fuzzel.enable = false;
     targets.ghostty.enable = true;
     targets.helix.enable = true;
     targets.mako.enable = true;
-    targets.waybar.enable = true;
     targets.obsidian.enable = true;
   };
 }

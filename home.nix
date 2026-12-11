@@ -7,7 +7,6 @@
     ./user-set/zsh.nix
     ./user-set/ghostty.nix
     ./user-set/stylix.nix
-    ./user-set/bar.nix
     ./user-set/tmux.nix
     ./user-set/mako.nix
     ./user-set/helix.nix
