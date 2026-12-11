@@ -6,7 +6,7 @@
 }: {
   programs.git = {
     enable = true;
-    extraConfig = {
+    settings = {
       include.path = "~/.gitconfig.local";
       init.defaultBranch = "main";
     };
